@@ -53,7 +53,7 @@ levels_scale_default = 1.001
 first_level_vp = 90.0
 ```
 
-### Descriptions:
+Descriptions:
 
 - **`levels_scale_interval`**: Custom VP scaling for different level ranges.  
   _Example: Levels 0–50 scale with a 1.1 multiplier, 51–100 with a 1.05 multiplier, etc._
@@ -75,7 +75,7 @@ display_points_overlay = true
 global_stats_ui_color = "§6"
 ```
 
-### Descriptions:
+Descriptions:
 
 - **`show_vp_inaction_bar`**: Whether to show Valor Points amount gained in the action bar.
 
@@ -150,7 +150,7 @@ random_events_list_table = [
 random_loot_table_level = 31.0
 ```
 
-### Descriptions:
+Descriptions:
 
 - **`enable`**: Whether the reward system is enabled.  
   _Set to `true` to enable the rewards system, `false` to disable._
@@ -166,7 +166,7 @@ random_loot_table_level = 31.0
 
 ---
 
-### Notes:
+Notes:
 
 - Use **Minecraft commands** like `give` to assign items to players.
 - You can adjust item quantities, levels, and chances to match your gameplay style.
@@ -184,7 +184,7 @@ enabled = true
 show_tooltip = true
 ```
 
-### Descriptions:
+Descriptions:
 
 - **`enabled`**: Whether the item lock system is enabled or not.  
   _Set to `true` to enable the lock, `false` to disable._
@@ -212,14 +212,14 @@ Items_list = [
 ]
 ```
 
-### Descriptions:
+Descriptions:
 
 - **`Items_list`**: A list of items that are associated with certain attributes and level requirements.  
   _Each item entry follows the format of `[item]ITEM_NAME[itemEnd][attribute]ATTRIBUTE_VALUE[attributeEnd][level]LEVEL_REQUIRED[levelEnd]`._
 
 ---
 
-### Notes:
+Notes:
 
 - Each item can have a defined **level requirement** to be used in the game.
 - You can add custom items and adjust attributes and level requirements according to your needs
@@ -312,13 +312,13 @@ In some cases, if the attribute command involves a parameter, it can override th
 
 In the above example, the `param(0.1)` represents a dynamic value that will replace the default base value for the `armor` attribute. The actual effect of this parameter will depend on the specific logic and value passed in the configuration, making it more flexible than using a static base value.
 
-### How It Works:
+How It Works:
 
 - If the parameter is defined (e.g., `param(0.1)`), it will **ignore** the default base value and apply the custom value provided by the parameter.
   
 - The parameter allows the attribute's value to **scale** or **change** based on the logic you define, enabling more complex gameplay mechanics.
 
-### Example: Combining Multiple Attributes in cmd_to_exc
+Example: Combining Multiple Attributes in cmd_to_exc
 
 ```toml
     # Multiple attributes combined in one section
@@ -328,7 +328,7 @@ In the above example, the `param(0.1)` represents a dynamic value that will repl
         "/attribute @p generic.movement_speed base set [param(0.05)]"  # Agility attribute
     ]
 ```
-## How It Works:
+How It Works:
 
 - **cmd_to_exc**: Each command applies to a specific attribute, such as:
     - `generic.max_health` (for Vitality)
