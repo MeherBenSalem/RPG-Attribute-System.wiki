@@ -17,7 +17,7 @@ on_death_reset = false
 max_player_level = 500.0
 ```
 
-### Descriptions:
+Descriptions:
 
 - **`level_per_orb`**: The amount of levels granted when using the Orb of Leveling.  
   _Example: `2.0` = each orb gives 2 levels._
