@@ -281,13 +281,13 @@ bosses_list = ["minecraft:ender_dragon", "minecraft:wither"]
 - **`init_val_starting_level `**:  
   This defines the starting level for each player.
 
-## **Per Attribute Settings**
+**Per Attribute Settings**
 
 Each attribute section (e.g., "Attribute 1", "Attribute 2", etc.) has several key fields that define its behavior and mechanics in the game. Below is an explanation of each field:
 
 ---
 
-### 1. **`display_name`**
+1. **`display_name`**
 The name displayed for the attribute in the game interface. This is what players see when they view the attribute.
 
 - **Example**: 
@@ -295,14 +295,14 @@ The name displayed for the attribute in the game interface. This is what players
 
 ---
 
-### 2. **`cmd_to_exc`**
+2. **`cmd_to_exc`**
 The command executed when the attribute is modified. This affects gameplay mechanics such as increasing health, attack damage, or movement speed.
 
 - **Example**:
     - `"/attribute @p generic.max_health base set"` increases the player's maximum health.
     - this command is executed MULTIPLE TIMES on different event like joining a world/teleport/die/level up/...
 
-### **`cmd_to_exc` with Parameters**
+**`cmd_to_exc` with Parameters**
 
 In some cases, if the attribute command involves a parameter, it can override the default base value at level-up. This allows for more dynamic and customizable attribute effects.
 
@@ -341,7 +341,7 @@ How It Works:
 
 ---
 
-### 3. **`on_level_event`**
+3. **`on_level_event`**
 Defines any event that triggers when the attribute level increases. This could be a special effect, status effect, or other gameplay bonuses triggered by leveling up the attribute.
 
 - **Example**:
@@ -350,7 +350,7 @@ Defines any event that triggers when the attribute level increases. This could b
 
 ---
 
-### 4. **`tip_to_display`**
+4. **`tip_to_display`**
 A description shown to the player that explains the purpose of the attribute. It provides useful information about how the attribute impacts gameplay.
 
 - **Example**:
@@ -358,7 +358,7 @@ A description shown to the player that explains the purpose of the attribute. It
 
 ---
 
-### 5. **`init_val_attribute_one` (or 2, 3, etc.)**
+5. **`init_val_attribute_one` (or 2, 3, etc.)**
 The initial value of the attribute at level 1. It represents the starting point of the attribute's effect.
 
 - **Example**:
@@ -366,7 +366,7 @@ The initial value of the attribute at level 1. It represents the starting point 
 
 ---
 
-### 6. **`max_level`**
+6. **`max_level`**
 The maximum level the attribute can reach. This defines the upper limit for how much the attribute can be leveled up.
 
 - **Example**:
@@ -374,7 +374,7 @@ The maximum level the attribute can reach. This defines the upper limit for how 
 
 ---
 
-### 7. **`base_value_per_point`**
+7. **`base_value_per_point`**
 The amount by which the attribute increases with each level-up. This controls how much the attribute's effect grows with each level.
 
 - **Example**:
@@ -382,7 +382,7 @@ The amount by which the attribute increases with each level-up. This controls ho
 
 ---
 
-### 8. **`lock`**
+8. **`lock`**
 This field locks the attribute, preventing it from being modified or leveled up. If set to `true`, the attribute is locked and cannot be changed. If set to `false`, the attribute can be leveled up and modified.
 
 - **Example**:
