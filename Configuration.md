@@ -1,3 +1,5 @@
+Version MOTP : 1.6.0+
+
 ## 🔧 Global Settings "main_config.toml"
 
 ```toml
