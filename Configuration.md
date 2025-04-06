@@ -244,7 +244,7 @@ dimensions_drop_rates = [
   The drop rates of XP for each dimension.  
   _Adjust the value for each dimension to set custom XP drop rates._
 
-## 🛡️ **Bosses Drop Rates**
+🛡️ **Bosses Drop Rates**
 
 Configure the drop rates for **Leveling Orbs** from bosses.
 
