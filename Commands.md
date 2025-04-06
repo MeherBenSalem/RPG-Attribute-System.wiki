@@ -1,4 +1,4 @@
-# 🎮 Commands for Managing Player Attributes, XP, and Levels
+🎮 Commands for Managing Player Attributes, XP, and Levels
 
 Below are the commands to tweak player attributes, experience points (XP), and levels. 
 
