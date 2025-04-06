@@ -1,10 +1,3 @@
-
-# ⚙️ Configuration Files
-
-This file contains all configurable settings for the MOTP mod. Each section is explained below.
-
----
-
 ## 🔧 Global Settings "main_config.toml"
 
 ```toml
@@ -260,7 +253,7 @@ min_drop_rate = 1.0
 # List of bosses that will drop leveling codex.
 bosses_list = ["minecraft:ender_dragon", "minecraft:wither"]
 ```
-# ⚙️ **Attributes Configuration File**
+## ⚙️ **Attributes Configuration File** "attributes_config.toml"
 
 ```toml
 ["General Settings"]
