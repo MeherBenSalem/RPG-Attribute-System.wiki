@@ -238,7 +238,7 @@ dimensions_drop_rates = [
 
 ```
 
-## **Descriptions**
+**Descriptions**
 
 - **`dimensions_drop_rates`**:  
   The drop rates of XP for each dimension.  
@@ -276,7 +276,7 @@ bosses_list = ["minecraft:ender_dragon", "minecraft:wither"]
 	base_value_per_point = 1.0
 	lock = false
 ```
-## **Descriptions**
+**Descriptions**
 
 - **`init_val_starting_level `**:  
   This defines the starting level for each player.
