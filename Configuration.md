@@ -380,3 +380,29 @@ This field locks the attribute, preventing it from being modified or leveled up.
 
 - **Example**:
     - `lock = false` means the attribute can be leveled up and modified.
+
+## ⚙️ **Attributes Display Configuration File** "attribute_display_config.toml"
+
+![StatsHUD](https://media.forgecdn.net/attachments/description/1079687/description_1de90519-3cf8-4f3a-a9b0-0bd494ada266.png)
+
+## **Attribute 1-15 Configuration**
+
+### 1. **enable**
+- **Description**: This boolean field determines whether the attribute is gonna be shown in the stats HUD or not.
+- **Example**: `enable = true` means the attribute is shown and will be displayed to the player in the stats HUD.
+
+### 2. **display_name**
+- **Description**: Defines how the attribute will appear when displayed to the player, including any styling using formatting codes (e.g., `§f` for white, `§6` for gold).
+- **Example**: `display_name = "§fHealth : §6"` displays the attribute as “Health” in white text, followed by the value in gold.
+
+### 3. **attribute_namespace**
+- **Description**: Specifies the namespace or mod where the attribute belongs.
+- **Example**: `attribute_namespace = "minecraft"` indicates that this attribute belongs to the vanilla Minecraft system.
+
+### 4. **attribute_name**
+- **Description**: The actual attribute being modified. This specifies the gameplay mechanic that the attribute affects.
+- **Example**: `attribute_name = "generic.max_health"` refers to the player’s maximum health.
+
+### 5. **display_modifier**
+- **Description**: A multiplier that adjusts how the attribute’s value is displayed when the player hovers over it. 
+- **Example**: `display_modifier = 1.0` means the value is shown as it is, without modification. If it were `2.0`, the displayed health would be doubled.
