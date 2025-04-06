@@ -1,7 +1,7 @@
 
 # ⚙️ Configuration Files
 
-This file contains all the configurable settings for the MOTP mod. Each section is explained below.
+This file contains all configurable settings for the MOTP mod. Each section is explained below.
 
 ---
 
@@ -172,7 +172,7 @@ random_loot_table_level = 31.0
 - You can adjust item quantities, levels, and chances to match your gameplay style.
 
 
-## ⚙️ Items Settings
+## ⚙️ Items Settings "items_config.toml"
 
 ```toml
 ["General"]
@@ -222,4 +222,168 @@ Items_list = [
 ### Notes:
 
 - Each item can have a defined **level requirement** to be used in the game.
-- You can add custom items and adjust attributes and level requirements according to your needs.
+- You can add custom items and adjust attributes and level requirements according to your needs
+
+## 🌍 Dimensions Settings "drop_rate_config.toml"
+
+```toml
+["Dimensions"]
+# The XP drop rates for each dimension.
+# Format: "dimension_name=rate"
+dimensions_drop_rates = [
+    "minecraft:overworld=1", 
+    "minecraft:the_nether=1.5", 
+    "minecraft:the_end=2"
+]
+
+```
+
+## **Descriptions**
+
+- **`dimensions_drop_rates`**:  
+  The drop rates of XP for each dimension.  
+  _Adjust the value for each dimension to set custom XP drop rates._
+
+## 🛡️ **Bosses Drop Rates**
+
+Configure the drop rates for **Leveling Orbs** from bosses.
+
+```toml
+["Bosses Drop Rates"]
+
+# Maximum drop rate for codex of leveling from bosses.
+max_drop_rate = 3.0
+
+# Minimum drop rate for codex of leveling from bosses.
+min_drop_rate = 1.0
+
+# List of bosses that will drop leveling codex.
+bosses_list = ["minecraft:ender_dragon", "minecraft:wither"]
+```
+# ⚙️ **Attributes Configuration File**
+
+```toml
+["General Settings"]
+        init_val_starting_level = 1.0
+
+["Attribute 1-10"]
+	display_name = "Vitality : "
+	cmd_to_exc = ["/attribute @p generic.max_health base set"]
+	on_level_event = ["/effect give @p minecraft:instant_health 2 3"]
+	tip_to_display = "§7Represents your overall durability. §7More health means you can survive longer in battle"
+	init_val_attribute_one = 20.0
+	max_level = 100.0
+	base_value_per_point = 1.0
+	lock = false
+```
+## **Descriptions**
+
+- **`init_val_starting_level `**:  
+  This defines the starting level for each player.
+
+## **Per Attribute Settings**
+
+Each attribute section (e.g., "Attribute 1", "Attribute 2", etc.) has several key fields that define its behavior and mechanics in the game. Below is an explanation of each field:
+
+---
+
+### 1. **`display_name`**
+The name displayed for the attribute in the game interface. This is what players see when they view the attribute.
+
+- **Example**: 
+    - `"Vitality : "` is the title that players see for the Vitality attribute.
+
+---
+
+### 2. **`cmd_to_exc`**
+The command executed when the attribute is modified. This affects gameplay mechanics such as increasing health, attack damage, or movement speed.
+
+- **Example**:
+    - `"/attribute @p generic.max_health base set"` increases the player's maximum health.
+    - this command is executed MULTIPLE TIMES on different event like joining a world/teleport/die/level up/...
+
+### **`cmd_to_exc` with Parameters**
+
+In some cases, if the attribute command involves a parameter, it can override the default base value at level-up. This allows for more dynamic and customizable attribute effects.
+
+- **Example:**
+  ```toml
+  cmd_to_exc = ["/attribute @p generic.armor base set [param(0.1)]"]
+
+In the above example, the `param(0.1)` represents a dynamic value that will replace the default base value for the `armor` attribute. The actual effect of this parameter will depend on the specific logic and value passed in the configuration, making it more flexible than using a static base value.
+
+### How It Works:
+
+- If the parameter is defined (e.g., `param(0.1)`), it will **ignore** the default base value and apply the custom value provided by the parameter.
+  
+- The parameter allows the attribute's value to **scale** or **change** based on the logic you define, enabling more complex gameplay mechanics.
+
+### Example: Combining Multiple Attributes in cmd_to_exc
+
+```toml
+    # Multiple attributes combined in one section
+    cmd_to_exc = [
+        "/attribute @p generic.max_health base set [param(0.1)]",  # Vitality attribute
+        "/attribute @p generic.attack_damage base set [param(0.2)]",  # Attack Power attribute
+        "/attribute @p generic.movement_speed base set [param(0.05)]"  # Agility attribute
+    ]
+```
+## How It Works:
+
+- **cmd_to_exc**: Each command applies to a specific attribute, such as:
+    - `generic.max_health` (for Vitality)
+    - `generic.attack_damage` (for Attack Power)
+    - `generic.movement_speed` (for Agility)
+
+- Each attribute is handled by its own command, and the `[param(...)]` allows you to dynamically adjust the value for each attribute based on your configuration.
+
+- All the commands are grouped together in the `cmd_to_exc` list, so they are executed as part of a single configuration block.
+
+---
+
+### 3. **`on_level_event`**
+Defines any event that triggers when the attribute level increases. This could be a special effect, status effect, or other gameplay bonuses triggered by leveling up the attribute.
+
+- **Example**:
+    - `"/effect give @p minecraft:instant_health 2 3"` grants the player instant health when the "Vitality" attribute increases.
+    - this command is executed only ONCE when you level up the attribute
+
+---
+
+### 4. **`tip_to_display`**
+A description shown to the player that explains the purpose of the attribute. It provides useful information about how the attribute impacts gameplay.
+
+- **Example**:
+    - `"§7Represents your overall durability. §7More health means you can survive longer in battle"` explains how the "Vitality" attribute affects the player's health.
+
+---
+
+### 5. **`init_val_attribute_one` (or 2, 3, etc.)**
+The initial value of the attribute at level 1. It represents the starting point of the attribute's effect.
+
+- **Example**:
+    - For "Vitality", `init_val_attribute_one = 20.0` means the player starts with 20 health points.
+
+---
+
+### 6. **`max_level`**
+The maximum level the attribute can reach. This defines the upper limit for how much the attribute can be leveled up.
+
+- **Example**:
+    - `max_level = 100.0` means the attribute can be leveled up to a maximum of 100.
+
+---
+
+### 7. **`base_value_per_point`**
+The amount by which the attribute increases with each level-up. This controls how much the attribute's effect grows with each level.
+
+- **Example**:
+    - `base_value_per_point = 1.0` means that each level increases the attribute by 1 unit.
+
+---
+
+### 8. **`lock`**
+This field locks the attribute, preventing it from being modified or leveled up. If set to `true`, the attribute is locked and cannot be changed. If set to `false`, the attribute can be leveled up and modified.
+
+- **Example**:
+    - `lock = false` means the attribute can be leveled up and modified.
