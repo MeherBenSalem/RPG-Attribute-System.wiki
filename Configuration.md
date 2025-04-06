@@ -39,7 +39,7 @@ Descriptions:
 
 ---
 
-## 📈 Leveling Scale
+📈 Leveling Scale
 
 ```toml
 ["Leveling Scale"]
@@ -64,7 +64,7 @@ Descriptions:
 
 ---
 
-## 🖥️ HUD Overlay
+🖥️ HUD Overlay
 
 ```toml
 ["HUD Overlay"]
