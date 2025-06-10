@@ -1,3 +1,4 @@
+![mod](https://media.forgecdn.net/attachments/description/1079687/description_c2f00487-e8d5-410d-bd7f-cf954ae02257.png)
 Version MOTP : 1.7.0+
 
 ## 🔧 Global Settings "main_config.toml"
