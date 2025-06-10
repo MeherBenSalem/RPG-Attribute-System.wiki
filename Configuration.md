@@ -1,4 +1,4 @@
-Version MOTP : 1.6.0+
+Version MOTP : 1.7.0+
 
 ## 🔧 Global Settings "main_config.toml"
 
@@ -82,81 +82,73 @@ Descriptions:
 
 - **`global_stats_ui_color`**: The color code for the HUD text. (Minecraft color codes, e.g., `§6` = gold)
 
-## 🎁 Rewards "levelup_events.toml"
+## 🎁 Rewards "levelup_rewards.json"
 
-```toml
-["Rewards"]
-
-# Enable or disable the reward system.
-enable = true
-
-# List of level-up rewards for each level.
-# Each entry defines a reward that is given when a player reaches a specific level.
-events_list = [
-    "[level]1[levelEnd]give @p minecraft:coal 16", 
-    "[level]2[levelEnd]give @p minecraft:iron_axe 1", 
-    "[level]3[levelEnd]give @p minecraft:iron_ingot 16", 
-    "[level]4[levelEnd]give @p minecraft:iron_pickaxe 1", 
-    "[level]5[levelEnd]give @p minecraft:redstone 16", 
-    "[level]6[levelEnd]give @p minecraft:gold_ingot 6", 
-    "[level]7[levelEnd]give @p minecraft:diamond 2", 
-    "[level]8[levelEnd]give @p minecraft:diamond 3", 
-    "[level]9[levelEnd]give @p minecraft:lapis_lazuli 32", 
-    "[level]10[levelEnd]give @p minecraft:golden_apple 2", 
-    "[level]11[levelEnd]give @p minecraft:gold_ingot 16", 
-    "[level]12[levelEnd]give @p minecraft:diamond 2", 
-    "[level]13[levelEnd]give @p minecraft:emerald 16", 
-    "[level]14[levelEnd]give @p minecraft:diamond 2", 
-    "[level]15[levelEnd]give @p minecraft:diamond_axe 1", 
-    "[level]16[levelEnd]give @p minecraft:enchanted_golden_apple 1", 
-    "[level]17[levelEnd]give @p minecraft:redstone_block 3", 
-    "[level]18[levelEnd]give @p minecraft:iron_block 5", 
-    "[level]19[levelEnd]give @p minecraft:gold_block 3", 
-    "[level]20[levelEnd]give @p minecraft:diamond_chestplate 1", 
-    "[level]21[levelEnd]give @p minecraft:diamond_helmet 1", 
-    "[level]22[levelEnd]give @p minecraft:diamond_boots 1", 
-    "[level]23[levelEnd]give @p minecraft:diamond_leggings 1", 
-    "[level]24[levelEnd]give @p minecraft:diamond_pickaxe 1", 
-    "[level]25[levelEnd]give @p minecraft:totem_of_undying 1", 
-    "[level]26[levelEnd]give @p minecraft:ancient_debris 2", 
-    "[level]27[levelEnd]give @p minecraft:diamond 32", 
-    "[level]30[levelEnd]give @p minecraft:ancient_debris 4", 
-    "[level]100[levelEnd]give @p memory_of_the_past:level_100_trophy_reward 1", 
+```json
+{
+  "enabled": true,
+  "rewards": [
+    "[level]1[levelEnd]give @p minecraft:coal 16",
+    "[level]2[levelEnd]give @p minecraft:iron_axe 1",
+    "[level]3[levelEnd]give @p minecraft:iron_ingot 16",
+    "[level]4[levelEnd]give @p minecraft:iron_pickaxe 1",
+    "[level]5[levelEnd]give @p minecraft:redstone 16",
+    "[level]6[levelEnd]give @p minecraft:gold_ingot 6",
+    "[level]7[levelEnd]give @p minecraft:diamond 2",
+    "[level]8[levelEnd]give @p minecraft:diamond 3",
+    "[level]9[levelEnd]give @p minecraft:lapis_lazuli 32",
+    "[level]10[levelEnd]give @p minecraft:golden_apple 2",
+    "[level]11[levelEnd]give @p minecraft:gold_ingot 16",
+    "[level]12[levelEnd]give @p minecraft:diamond 2",
+    "[level]13[levelEnd]give @p minecraft:emerald 16",
+    "[level]14[levelEnd]give @p minecraft:diamond 2",
+    "[level]15[levelEnd]give @p minecraft:diamond_axe 1",
+    "[level]16[levelEnd]give @p minecraft:enchanted_golden_apple 1",
+    "[level]17[levelEnd]give @p minecraft:redstone_block 3",
+    "[level]18[levelEnd]give @p minecraft:iron_block 5",
+    "[level]19[levelEnd]give @p minecraft:gold_block 3",
+    "[level]20[levelEnd]give @p minecraft:diamond_chestplate 1",
+    "[level]21[levelEnd]give @p minecraft:diamond_helmet 1",
+    "[level]22[levelEnd]give @p minecraft:diamond_boots 1",
+    "[level]23[levelEnd]give @p minecraft:diamond_leggings 1",
+    "[level]24[levelEnd]give @p minecraft:diamond_pickaxe 1",
+    "[level]25[levelEnd]give @p minecraft:totem_of_undying 1",
+    "[level]26[levelEnd]give @p minecraft:ancient_debris 2",
+    "[level]27[levelEnd]give @p minecraft:diamond 32",
+    "[level]30[levelEnd]give @p minecraft:ancient_debris 4",
+    "[level]100[levelEnd]give @p memory_of_the_past:level_100_trophy_reward 1",
     "[level]200[levelEnd]give @p memory_of_the_past:level_200_trophy_reward 1"
-]
-
-# List of random events and loot given at certain chance percentages.
-random_events_list_table = [
-    "[chance]2[chanceEnd]give @p minecraft:netherite_sword 1", 
-    "[chance]2[chanceEnd]give @p minecraft:netherite_pickaxe 1", 
-    "[chance]20[chanceEnd]give @p minecraft:enchanted_golden_apple 2", 
-    "[chance]5[chanceEnd]give @p minecraft:elytra 1", 
-    "[chance]25[chanceEnd]give @p minecraft:diamond_block 3", 
-    "[chance]10[chanceEnd]give @p minecraft:totem_of_undying 1", 
-    "[chance]5[chanceEnd]give @p minecraft:netherite_ingot 1", 
-    "[chance]5[chanceEnd]give @p minecraft:trident 1", 
-    "[chance]1[chanceEnd]give @p minecraft:beacon 1", 
-    "[chance]20[chanceEnd]give @p minecraft:golden_apple 5", 
-    "[chance]35[chanceEnd]give @p minecraft:golden_carrot 16", 
+  ],
+  "random_rewards_level": 31.0,
+  "random_rewards": [
+    "[chance]2[chanceEnd]give @p minecraft:netherite_sword 1",
+    "[chance]2[chanceEnd]give @p minecraft:netherite_pickaxe 1",
+    "[chance]20[chanceEnd]give @p minecraft:enchanted_golden_apple 2",
+    "[chance]5[chanceEnd]give @p minecraft:elytra 1",
+    "[chance]25[chanceEnd]give @p minecraft:diamond_block 3",
+    "[chance]10[chanceEnd]give @p minecraft:totem_of_undying 1",
+    "[chance]5[chanceEnd]give @p minecraft:netherite_ingot 1",
+    "[chance]5[chanceEnd]give @p minecraft:trident 1",
+    "[chance]1[chanceEnd]give @p minecraft:beacon 1",
+    "[chance]20[chanceEnd]give @p minecraft:golden_apple 5",
+    "[chance]35[chanceEnd]give @p minecraft:golden_carrot 16",
     "[chance]2[chanceEnd]give @p minecraft:netherite_axe 1"
-]
-
-# The level where players start getting random rewards.
-random_loot_table_level = 31.0
+  ]
+}
 ```
 
 Descriptions:
 
-- **`enable`**: Whether the reward system is enabled.  
+- **`enabled`**: Whether the reward system is enabled.  
   _Set to `true` to enable the rewards system, `false` to disable._
 
-- **`events_list`**: List of rewards given when a player reaches specific levels.  
+- **`rewards`**: List of rewards given when a player reaches specific levels.  
   _Each item defines a level and what item is given at that level._
 
-- **`random_events_list_table`**: List of random events or rewards that can be given at certain chances.  
+- **`random_rewards`**: List of random events or rewards that can be given at certain chances.  
   _Set the chance for each item, and it will randomly be given when the conditions are met._
 
-- **`random_loot_table_level`**: The level at which players start getting random rewards.  
+- **`random_rewards_level`**: The level at which players start getting random rewards.  
   _Players will begin receiving random rewards starting from this level._
 
 ---
@@ -167,16 +159,13 @@ Notes:
 - You can adjust item quantities, levels, and chances to match your gameplay style.
 
 
-## ⚙️ Items Settings "items_config.toml"
+## ⚙️ Items Settings "items_lock.json"
 
-```toml
-["General"]
-
-# Enable or disable the general functionality of the item locking system.
-enabled = true
-
-# Show tooltips for items in the game.
-show_tooltip = true
+```json
+{
+  "enabled": true,
+  "show_tooltip": true
+}
 ```
 
 Descriptions:
@@ -189,27 +178,28 @@ Descriptions:
 
 ---
 
-```toml
-["Items Settings"]
-
-# List of items with their associated attributes and required level to use them.
-Items_list = [
-    "[item]minecraft:diamond_sword[itemEnd][attribute]2[attributeEnd][level]10[levelEnd]", 
-    "[item]minecraft:diamond_pickaxe[itemEnd][attribute]2[attributeEnd][level]10[levelEnd]", 
-    "[item]minecraft:diamond_axe[itemEnd][attribute]2[attributeEnd][level]10[levelEnd]", 
-    "[item]minecraft:diamond_shovel[itemEnd][attribute]2[attributeEnd][level]10[levelEnd]", 
-    "[item]minecraft:diamond_hoe[itemEnd][attribute]2[attributeEnd][level]10[levelEnd]", 
-    "[item]minecraft:netherite_sword[itemEnd][attribute]2[attributeEnd][level]20[levelEnd]", 
-    "[item]minecraft:netherite_pickaxe[itemEnd][attribute]2[attributeEnd][level]20[levelEnd]", 
-    "[item]minecraft:netherite_axe[itemEnd][attribute]2[attributeEnd][level]20[levelEnd]", 
-    "[item]minecraft:netherite_shovel[itemEnd][attribute]2[attributeEnd][level]20[levelEnd]", 
+```json
+{
+  "items_list": [
+    "[item]minecraft:diamond_sword[itemEnd][attribute]2[attributeEnd][level]10[levelEnd]",
+    "[item]minecraft:diamond_pickaxe[itemEnd][attribute]2[attributeEnd][level]10[levelEnd]",
+    "[item]minecraft:diamond_axe[itemEnd][attribute]2[attributeEnd][level]10[levelEnd]",
+    "[item]minecraft:diamond_shovel[itemEnd][attribute]2[attributeEnd][level]10[levelEnd]",
+    "[item]minecraft:diamond_hoe[itemEnd][attribute]2[attributeEnd][level]10[levelEnd]",
+    "[item]minecraft:netherite_sword[itemEnd][attribute]2[attributeEnd][level]20[levelEnd]",
+    "[item]minecraft:netherite_pickaxe[itemEnd][attribute]2[attributeEnd][level]20[levelEnd]",
+    "[item]minecraft:netherite_axe[itemEnd][attribute]2[attributeEnd][level]20[levelEnd]",
+    "[item]minecraft:netherite_shovel[itemEnd][attribute]2[attributeEnd][level]20[levelEnd]",
     "[item]minecraft:netherite_hoe[itemEnd][attribute]2[attributeEnd][level]20[levelEnd]"
-]
+  ]
+}
 ```
 
 Descriptions:
 
-- **`Items_list`**: A list of items that are associated with certain attributes and level requirements.  
+# Items List Description
+
+**`items_list`**: A list of items that are associated with certain attributes and level requirements. This can be used for everything, including placing/breaking blocks, mining without the required strength, wearing armor, and almost every single event. If you place a block, you won't be able to mine or place it without the required attribute. If you equip a weapon or tool, you can't use it without the required attribute. If you equip armor, you can't wear it without the required attribute.  
   _Each item entry follows the format of `[item]ITEM_NAME[itemEnd][attribute]ATTRIBUTE_VALUE[attributeEnd][level]LEVEL_REQUIRED[levelEnd]`._
 
 ---
@@ -219,42 +209,45 @@ Notes:
 - Each item can have a defined **level requirement** to be used in the game.
 - You can add custom items and adjust attributes and level requirements according to your needs
 
-## 🌍 Dimensions Settings "drop_rate_config.toml"
+## 🌍 Dimensions Settings "droprate.json"
 
-```toml
-["Dimensions"]
-# The XP drop rates for each dimension.
-# Format: "dimension_name=rate"
-dimensions_drop_rates = [
-    "minecraft:overworld=1", 
-    "minecraft:the_nether=1.5", 
-    "minecraft:the_end=2"
-]
-
+```json
+{
+  "dimensions_drop_rates": [
+    "minecraft:overworld/1",
+    "minecraft:the_nether/1.5",
+    "minecraft:the_end/2"
+  ],
+  "default_vp_rates": 1.0
+}
 ```
 
 **Descriptions**
 
 - **`dimensions_drop_rates`**:  
-  The drop rates of XP for each dimension.  
-  _Adjust the value for each dimension to set custom XP drop rates._
+  The drop rates of VP for each dimension.  
+  _Adjust the value for each dimension to set custom VP drop rates._
+- **`default_vp_rates`**: Default VP gained on mob death in every dimension
 
 🛡️ **Bosses Drop Rates**
 
 Configure the drop rates for **Leveling Orbs** from bosses.
 
-```toml
-["Bosses Drop Rates"]
-
-# Maximum drop rate for codex of leveling from bosses.
-max_drop_rate = 3.0
-
-# Minimum drop rate for codex of leveling from bosses.
-min_drop_rate = 1.0
-
-# List of bosses that will drop leveling codex.
-bosses_list = ["minecraft:ender_dragon", "minecraft:wither"]
+```json
+{
+  "bosses_list": [
+    "minecraft:wither",
+    "minecraft:ender_dragon"
+  ],
+  "min_drop_rate": 1.0,
+  "max_drop_rate": 3.0
+}
 ```
+
+- **`bosses_list`**: List of mobs which will drop a level up tome on death.
+- **`min_drop_rate`**: Min amount of level up tomes to drop on bosses death.
+- **`max_drop_rate`**: Max amount of level up tomes to drop on bosses death.
+
 ## ⚙️ **Attributes Configuration File** "attributes_config.toml"
 
 ```toml
