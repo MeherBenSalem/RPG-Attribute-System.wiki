@@ -378,7 +378,7 @@ This field locks the attribute, preventing it from being modified or leveled up.
 
 ## ⚙️ **Attributes Display Configuration File** "attribute_display_config.toml"
 
-![StatsHUD](https://media.forgecdn.net/attachments/description/1079687/description_1de90519-3cf8-4f3a-a9b0-0bd494ada266.png)
+![StatsHUD](https://media.forgecdn.net/attachments/description/1079687/description_00820a1e-2f95-44b8-bfe5-e8e347cf9c12.png)
 
 **Attribute 1-15 Configuration**
 
