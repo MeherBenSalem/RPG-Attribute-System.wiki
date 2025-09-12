@@ -1,1 +1,1 @@
-Documentation moved here (click me)[https://www.nightbeam.cloud/index.php/memories-of-the-past-wiki-1]
+Documentation moved here [click me](https://www.nightbeam.cloud/index.php/memories-of-the-past-wiki-1)
